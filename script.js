@@ -20,15 +20,6 @@ const progressLabel =
 const experienceNav =
   document.querySelector(".experience-nav");
 
-const feedbackForm =
-  document.getElementById("feedback-form");
-
-const formStatus =
-  document.getElementById("form-status");
-
-const submitButton =
-  document.getElementById("submit-feedback");
-
 let currentScreen = 0;
 
 const labels = [
@@ -87,7 +78,7 @@ function showScreen(index, options = {}) {
 
   backButtons.forEach((button) => {
     button.disabled =
-      currentScreen <= 1;
+      currentScreen <= 0;
   });
 
   nextButtons.forEach((button) => {
@@ -96,7 +87,7 @@ function showScreen(index, options = {}) {
 
     if (isGlobalNext) {
       button.disabled =
-        currentScreen >= 9;
+        currentScreen >= screens.length - 1;
     }
   });
 
@@ -118,26 +109,18 @@ function showScreen(index, options = {}) {
 }
 
 function goNext() {
-  if (currentScreen < 9) {
+  if (currentScreen < screens.length - 1) {
     showScreen(currentScreen + 1);
   }
 }
 
 function goBack() {
-  if (currentScreen > 1) {
+  if (currentScreen > 0) {
     showScreen(currentScreen - 1);
   }
 }
 
 function restart() {
-  if (feedbackForm) {
-    feedbackForm.reset();
-  }
-
-  if (formStatus) {
-    formStatus.textContent = "";
-  }
-
   showScreen(0);
 }
 
@@ -161,70 +144,6 @@ restartButtons.forEach((button) => {
     restart
   );
 });
-
-
-/* =========================================
-   FEEDBACK FORM
-   ========================================= */
-
-if (feedbackForm) {
-  feedbackForm.addEventListener(
-    "submit",
-    async (event) => {
-      event.preventDefault();
-
-      if (!feedbackForm.checkValidity()) {
-        feedbackForm.reportValidity();
-        return;
-      }
-
-      submitButton.disabled = true;
-      submitButton.textContent =
-        "Submitting...";
-
-      formStatus.textContent =
-        "Sending your response...";
-
-      try {
-        const formData =
-          new FormData(feedbackForm);
-
-        const response = await fetch(
-          feedbackForm.action,
-          {
-            method: "POST",
-            body: formData,
-            headers: {
-              Accept: "application/json"
-            }
-          }
-        );
-
-        if (!response.ok) {
-          throw new Error(
-            "Form submission failed"
-          );
-        }
-
-        formStatus.textContent =
-          "Response submitted.";
-
-        showScreen(10);
-
-        feedbackForm.reset();
-      } catch (error) {
-        console.error(error);
-
-        formStatus.textContent =
-          "Your response could not be submitted. Please try again.";
-      } finally {
-        submitButton.disabled = false;
-        submitButton.textContent =
-          "Submit response";
-      }
-    }
-  );
-}
 
 
 /* =========================================
