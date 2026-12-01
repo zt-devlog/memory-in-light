@@ -5,9 +5,19 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
-  <title>Visual Environment Study</title>
+  <title>Memory in Light — Visual Environment Study</title>
 
   <link rel="stylesheet" href="styles.css" />
+  <style>
+    .viewing-actions { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: .75rem; margin-top: 1.75rem; }
+    .viewing-actions .primary-action, .viewing-actions .secondary-action { margin: 0; display: inline-flex; align-items: center; justify-content: center; text-decoration: none; }
+    .viewing-actions .results-action { background: var(--text); color: var(--background); }
+    .viewing-actions .results-action:hover { opacity: .85; }
+    .viewing-actions a:focus-visible { outline: 2px solid #fff; outline-offset: 4px; }
+    .collection-note { color: var(--muted); font-size: .85rem; margin-top: 1.5rem; line-height: 1.6; }
+    .reflection-options { color: var(--muted); margin: .6rem 0 0; font-size: .9rem; line-height: 1.7; }
+    @media (max-width: 480px) { .viewing-actions { flex-direction: column; } .viewing-actions > * { width: min(100%, 320px); } }
+  </style>
 </head>
 
 <body>
@@ -36,54 +46,22 @@
         </h1>
 
         <div class="instruction-copy">
-          <p>
-            You’ll move through four visual environments.
-            Spend as much or as little time with each as you like.
-          </p>
-
-          <p>
-            After each environment, you’ll answer two short questions
-            about what you noticed. Use the arrows to move forward or
-            return to an earlier screen.
-          </p>
-
-          <p>
-            Your responses stay saved while you move through the study.
-            There are no correct interpretations.
-          </p>
+          <p>Explore four abstract visual environments at your own pace. Use the arrows to move forward or return to an earlier screen.</p>
+          <p>Pause at the original reflection questions if you wish. There are no correct interpretations.</p>
         </div>
 
-        <button
-          class="primary-action"
-          type="button"
-          data-next
-        >
-          Begin
-        </button>
+        <div class="viewing-actions">
+          <button class="primary-action" type="button" data-next>Begin experience</button>
+          <a class="secondary-action results-action" href="results.html">View Research Findings</a>
+        </div>
+        <p class="collection-note">Data collection closed November 30, 2026, with 54 submissions. This is now a viewing-only experience; no responses are collected.</p>
 
       </header>
 
     </section>
 
 
-    <form
-      class="experience-form"
-      id="feedback-form"
-      action="https://formspree.io/f/mljbbaka"
-      method="POST"
-    >
-
-      <input
-        type="hidden"
-        name="prototype_version"
-        value="Memory in Light - Prototype 2"
-      />
-
-      <input
-        type="hidden"
-        name="_subject"
-        value="New Memory in Light Prototype 2 viewer response"
-      />
+    <div class="experience-form">
 
 
       <!-- =========================
@@ -150,36 +128,17 @@
             </h2>
 
             <p class="reflection-copy">
-              Answer in your own words. You can leave a text box blank
-              if nothing came to mind.
+              Consider these original study questions privately. No responses are collected.
             </p>
           </header>
 
-          <fieldset class="feedback-fieldset">
-            <legend>
-              What, if anything, did you think you were looking at?
-            </legend>
+          <div class="feedback-fieldset">
+            <p>What, if anything, did you think you were looking at?</p>
+          </div>
 
-            <textarea
-              id="environment-1-interpretation"
-              name="environment_1_interpretation"
-              rows="5"
-              placeholder="Describe whatever you thought you saw..."
-            ></textarea>
-          </fieldset>
-
-          <fieldset class="feedback-fieldset">
-            <legend>
-              What about the image influenced that interpretation?
-            </legend>
-
-            <textarea
-              id="environment-1-influence"
-              name="environment_1_influence"
-              rows="4"
-              placeholder="Describe anything that stood out..."
-            ></textarea>
-          </fieldset>
+          <div class="feedback-fieldset">
+            <p>What about the image influenced that interpretation?</p>
+          </div>
 
           <div class="response-actions">
             <button
@@ -260,36 +219,17 @@
             </h2>
 
             <p class="reflection-copy">
-              Respond based on your first impression. There are no
-              correct interpretations.
+              Consider your first impression. There are no correct interpretations.
             </p>
           </header>
 
-          <fieldset class="feedback-fieldset">
-            <legend>
-              What, if anything, did you think you were looking at?
-            </legend>
+          <div class="feedback-fieldset">
+            <p>What, if anything, did you think you were looking at?</p>
+          </div>
 
-            <textarea
-              id="environment-2-interpretation"
-              name="environment_2_interpretation"
-              rows="5"
-              placeholder="Describe whatever you thought you saw..."
-            ></textarea>
-          </fieldset>
-
-          <fieldset class="feedback-fieldset">
-            <legend>
-              What about the image influenced that interpretation?
-            </legend>
-
-            <textarea
-              id="environment-2-influence"
-              name="environment_2_influence"
-              rows="4"
-              placeholder="Describe anything that stood out..."
-            ></textarea>
-          </fieldset>
+          <div class="feedback-fieldset">
+            <p>What about the image influenced that interpretation?</p>
+          </div>
 
           <div class="response-actions">
             <button
@@ -370,36 +310,17 @@
             </h2>
 
             <p class="reflection-copy">
-              Respond based on your first impression. There are no
-              correct interpretations.
+              Consider your first impression. There are no correct interpretations.
             </p>
           </header>
 
-          <fieldset class="feedback-fieldset">
-            <legend>
-              What, if anything, did you think you were looking at?
-            </legend>
+          <div class="feedback-fieldset">
+            <p>What, if anything, did you think you were looking at?</p>
+          </div>
 
-            <textarea
-              id="environment-3-interpretation"
-              name="environment_3_interpretation"
-              rows="5"
-              placeholder="Describe whatever you thought you saw..."
-            ></textarea>
-          </fieldset>
-
-          <fieldset class="feedback-fieldset">
-            <legend>
-              What about the image influenced that interpretation?
-            </legend>
-
-            <textarea
-              id="environment-3-influence"
-              name="environment_3_influence"
-              rows="4"
-              placeholder="Describe anything that stood out..."
-            ></textarea>
-          </fieldset>
+          <div class="feedback-fieldset">
+            <p>What about the image influenced that interpretation?</p>
+          </div>
 
           <div class="response-actions">
             <button
@@ -481,36 +402,17 @@
             </h2>
 
             <p class="reflection-copy">
-              Respond based on your first impression. There are no
-              correct interpretations.
+              Consider your first impression. There are no correct interpretations.
             </p>
           </header>
 
-          <fieldset class="feedback-fieldset">
-            <legend>
-              What, if anything, did you think you were looking at?
-            </legend>
+          <div class="feedback-fieldset">
+            <p>What, if anything, did you think you were looking at?</p>
+          </div>
 
-            <textarea
-              id="environment-4-interpretation"
-              name="environment_4_interpretation"
-              rows="5"
-              placeholder="Describe whatever you thought you saw..."
-            ></textarea>
-          </fieldset>
-
-          <fieldset class="feedback-fieldset">
-            <legend>
-              What about the image influenced that interpretation?
-            </legend>
-
-            <textarea
-              id="environment-4-influence"
-              name="environment_4_influence"
-              rows="4"
-              placeholder="Describe anything that stood out..."
-            ></textarea>
-          </fieldset>
+          <div class="feedback-fieldset">
+            <p>What about the image influenced that interpretation?</p>
+          </div>
 
           <div class="response-actions">
             <button
@@ -552,237 +454,64 @@
             </h2>
 
             <p class="reflection-copy">
-              Think about the environments as a group. Your earlier
-              responses will remain saved if you go back to look again.
+              Think about the environments as a group. These are the original study questions, preserved for reflection. No responses are collected.
             </p>
 
           </header>
 
 
-          <fieldset class="feedback-fieldset">
-            <legend>
-              Did any of the environments feel familiar to you?
-            </legend>
-
-            <label class="choice">
-              <input
-                type="radio"
-                name="felt_familiar"
-                value="Yes"
-                required
-              />
-              <span>Yes</span>
-            </label>
-
-            <label class="choice">
-              <input
-                type="radio"
-                name="felt_familiar"
-                value="No"
-              />
-              <span>No</span>
-            </label>
-
-            <label class="choice">
-              <input
-                type="radio"
-                name="felt_familiar"
-                value="Unsure"
-              />
-              <span>Unsure</span>
-            </label>
-          </fieldset>
+          <div class="feedback-fieldset">
+            <p>Did any of the environments feel familiar to you?</p>
+            <p class="reflection-options">Yes · No · Unsure</p>
+          </div>
 
 
-          <fieldset class="feedback-fieldset">
-            <legend>
-              If yes or unsure, which environment or environments felt familiar?
-            </legend>
-
-            <label class="choice">
-              <input
-                type="checkbox"
-                name="familiar_environment_1"
-                value="Environment 1"
-              />
-              <span>Environment 1</span>
-            </label>
-
-            <label class="choice">
-              <input
-                type="checkbox"
-                name="familiar_environment_2"
-                value="Environment 2"
-              />
-              <span>Environment 2</span>
-            </label>
-
-            <label class="choice">
-              <input
-                type="checkbox"
-                name="familiar_environment_3"
-                value="Environment 3"
-              />
-              <span>Environment 3</span>
-            </label>
-
-            <label class="choice">
-              <input
-                type="checkbox"
-                name="familiar_environment_4"
-                value="Environment 4"
-              />
-              <span>Environment 4</span>
-            </label>
-          </fieldset>
+          <div class="feedback-fieldset">
+            <p>If yes or unsure, which environment or environments felt familiar?</p>
+            <p class="reflection-options">Environment 1 · Environment 2 · Environment 3 · Environment 4</p>
+          </div>
 
 
-          <fieldset class="feedback-fieldset">
-            <legend>
-              Did any environment bring a specific place, object, event,
-              memory, or feeling to mind? If so, tell me about it.
-            </legend>
-
-            <textarea
-              id="association"
-              name="association"
-              rows="5"
-            ></textarea>
-          </fieldset>
+          <div class="feedback-fieldset">
+            <p>Did any environment bring a specific place, object, event, memory, or feeling to mind? If so, tell me about it.</p>
+          </div>
 
 
-          <fieldset class="feedback-fieldset">
-            <legend>
-              Which visual element affected your interpretations the most overall?
-            </legend>
-
-            <select
-              id="visual-element"
-              name="visual_element"
-              required
-            >
-              <option value="">Choose one</option>
-              <option value="Color">Color</option>
-              <option value="Light">Light</option>
-              <option value="Darkness">Darkness</option>
-              <option value="Shape">Shape</option>
-              <option value="Depth or space">Depth or space</option>
-              <option value="Movement">Movement</option>
-              <option value="Something else">Something else</option>
-            </select>
-          </fieldset>
+          <div class="feedback-fieldset">
+            <p>Which visual element affected your interpretations the most overall?</p>
+            <p class="reflection-options">Color · Light · Darkness · Shape · Depth or space · Movement · Something else</p>
+          </div>
 
 
-          <fieldset class="feedback-fieldset">
-            <legend>
-              Which environment gave you the most room to form
-              your own interpretation?
-            </legend>
-
-            <label class="choice">
-              <input
-                type="radio"
-                name="most_open_environment"
-                value="Environment 1"
-                required
-              />
-              <span>Environment 1</span>
-            </label>
-
-            <label class="choice">
-              <input
-                type="radio"
-                name="most_open_environment"
-                value="Environment 2"
-              />
-              <span>Environment 2</span>
-            </label>
-
-            <label class="choice">
-              <input
-                type="radio"
-                name="most_open_environment"
-                value="Environment 3"
-              />
-              <span>Environment 3</span>
-            </label>
-
-            <label class="choice">
-              <input
-                type="radio"
-                name="most_open_environment"
-                value="Environment 4"
-              />
-              <span>Environment 4</span>
-            </label>
-          </fieldset>
+          <div class="feedback-fieldset">
+            <p>Which environment gave you the most room to form your own interpretation?</p>
+            <p class="reflection-options">Environment 1 · Environment 2 · Environment 3 · Environment 4</p>
+          </div>
 
 
-          <fieldset class="feedback-fieldset">
-            <legend>
-              Was any environment too obvious, too vague,
-              or difficult to interpret?
-            </legend>
-
-            <textarea
-              id="clarity"
-              name="clarity_feedback"
-              rows="4"
-            ></textarea>
-          </fieldset>
+          <div class="feedback-fieldset">
+            <p>Was any environment too obvious, too vague, or difficult to interpret?</p>
+          </div>
 
 
-          <fieldset class="feedback-fieldset">
-            <legend>
-              How would you describe the overall experience in a few words?
-            </legend>
-
-            <input
-              id="overall-description"
-              name="overall_description"
-              type="text"
-            />
-          </fieldset>
+          <div class="feedback-fieldset">
+            <p>How would you describe the overall experience in a few words?</p>
+          </div>
 
 
-          <fieldset class="feedback-fieldset">
-            <legend>
-              Anything else you would like to tell me?
-            </legend>
-
-            <textarea
-              id="additional-feedback"
-              name="additional_feedback"
-              rows="5"
-            ></textarea>
-          </fieldset>
+          <div class="feedback-fieldset">
+            <p>Anything else you would like to tell me?</p>
+          </div>
 
 
-          <p class="privacy-note">
-            Responses are collected for a Visual Literacy class project.
-            Please do not include your name or other identifying information.
-          </p>
-
-          <p
-            class="form-status"
-            id="form-status"
-            role="status"
-            aria-live="polite"
-          ></p>
-
-          <button
-            class="primary-action"
-            id="submit-feedback"
-            type="submit"
-          >
-            Submit response
-          </button>
+          <p class="collection-note">The original questionnaire is archived here for reflection only.</p>
+          <button class="primary-action" type="button" data-next>Finish experience</button>
 
         </article>
 
       </section>
 
-    </form>
+    </div>
 
 
     <!-- =========================
@@ -819,13 +548,10 @@
           told what they were supposed to see or feel.
         </p>
 
-        <button
-          class="secondary-action"
-          type="button"
-          data-restart
-        >
-          Experience again
-        </button>
+        <div class="viewing-actions">
+          <a class="primary-action results-action" href="results.html">View Research Findings</a>
+          <button class="secondary-action" type="button" data-restart>Experience again</button>
+        </div>
 
       </article>
 
@@ -875,7 +601,7 @@
   </main>
 
 
-  <script src="script.js"></script>
+  <script src="script.js?v=closed-20261201"></script>
 
 </body>
 
